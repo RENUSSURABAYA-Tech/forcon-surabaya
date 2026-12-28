@@ -1,48 +1,41 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>forcon-surabaya</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light only" />
+  <title>FORCON – Form C Online UPT Surabaya</title>
   <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/1055/1055646.png" type="image/x-icon">
   <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      height: 100%;
-      overflow: hidden;
-      font-family: sans-serif;
-    }
-    .iframe-container {
-      position: relative;
-      width: 100%;
-      height: 100vh;
-    }
-    iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-    .loader {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      font-size: 1.2rem;
-      color: #666;
-      z-index: 10;
-    }
+    html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #12355b; font-family: sans-serif; }
+    /* 100dvh = tinggi layar yang benar-benar terlihat di HP (tidak tertutup bilah browser) */
+    .wrap { position: relative; width: 100%; height: 100vh; height: 100dvh; }
+    iframe { width: 100%; height: 100%; border: none; display: block; background: #f3f5f8; }
+    .loader { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #fff; z-index: 2; background: #12355b; text-align: center; padding: 24px; }
+    .loader b { font-size: 28px; letter-spacing: .04em; }
+    .loader b span { color: #f6c343; }
+    .loader a { color: #f6c343; font-size: 14px; display: none; }
   </style>
 </head>
 <body>
-  <div class="iframe-container">
-    <div class="loader" id="loader">Loading app...</div>
-    <iframe 
-      src="https://script.google.com/macros/s/AKfycbxSMu9KDPRrC6aAB3kX3v_3NJw-YvRx9xmlrnHGQjSE6u98QWX5obuC7MYHgqj9zhmc/exec" 
-      title="forcon-surabaya"
-      onload="document.getElementById('loader').style.display='none';"
-      allowfullscreen>
-    </iframe>
+  <div class="wrap">
+    <div class="loader" id="loader">
+      <b>FOR<span>CON</span></b>
+      <div>Memuat aplikasi…</div>
+      <a id="direct" target="_top">Tidak muncul? Buka aplikasi langsung</a>
+    </div>
+    <iframe id="app" title="FORCON – Form C Online UPT Surabaya" allow="clipboard-write" allowfullscreen></iframe>
   </div>
+  <script>
+    // GANTI HANYA BARIS INI bila URL web app berubah (Deploy > Manage deployments > Web app URL)
+    var APP_URL = "https://script.google.com/macros/s/AKfycbxSMu9KDPRrC6aAB3kX3v_3NJw-YvRx9xmlrnHGQjSE6u98QWX5obuC7MYHgqj9zhmc/exec";
+
+    var frame = document.getElementById('app'), loader = document.getElementById('loader'), direct = document.getElementById('direct');
+    direct.href = APP_URL;
+    frame.onload = function () { loader.style.display = 'none'; };
+    frame.src = APP_URL;
+    // Kalau setelah 10 detik masih memuat, tampilkan tautan untuk membuka langsung
+    setTimeout(function () { if (loader.style.display !== 'none') direct.style.display = 'inline'; }, 10000);
+  </script>
 </body>
 </html>
